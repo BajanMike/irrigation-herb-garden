@@ -1,0 +1,17 @@
+# ── SECRETS — NEVER COMMIT THESE ─────────────────────────────────────────────
+config/esphome/secrets.yaml
+config/home-assistant/secrets.yaml
+.env
+
+# ── OS / EDITOR CLUTTER ───────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── BUILD ARTIFACTS ───────────────────────────────────────────────────────────
+.esphome/
+__pycache__/
+*.pyc

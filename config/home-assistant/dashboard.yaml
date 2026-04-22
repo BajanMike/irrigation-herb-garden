@@ -1,0 +1,112 @@
+# Home Assistant Lovelace Dashboard — Herb Garden Irrigation
+# Status: PLACEHOLDER — entity names will need updating after Phase 4 hardware testing
+# Add via HA Settings > Dashboards > Add Dashboard > Raw YAML editor
+
+title: 🌿 Herb Garden Irrigation
+views:
+  - title: Irrigation
+    icon: mdi:water
+    cards:
+
+      # ── SOIL MOISTURE GAUGES ───────────────────────────────────────────────
+      - type: horizontal-stack
+        cards:
+          - type: gauge
+            entity: sensor.soil_moisture_thai_chili  # Update after Phase 4
+            name: Thai Chili
+            min: 0
+            max: 100
+            unit: "%"
+            severity:
+              green: 40
+              yellow: 20
+              red: 0
+
+          - type: gauge
+            entity: sensor.soil_moisture_habanero_1
+            name: Habanero #1
+            min: 0
+            max: 100
+            unit: "%"
+            severity:
+              green: 40
+              yellow: 20
+              red: 0
+
+          - type: gauge
+            entity: sensor.soil_moisture_habanero_2
+            name: Habanero #2
+            min: 0
+            max: 100
+            unit: "%"
+            severity:
+              green: 40
+              yellow: 20
+              red: 0
+
+      - type: horizontal-stack
+        cards:
+          - type: gauge
+            entity: sensor.soil_moisture_dill_basil
+            name: Dill + Basil
+            min: 0
+            max: 100
+            unit: "%"
+            severity:
+              green: 50
+              yellow: 30
+              red: 0
+
+          - type: gauge
+            entity: sensor.soil_moisture_rosemary
+            name: Rosemary
+            min: 0
+            max: 100
+            unit: "%"
+            severity:
+              green: 30
+              yellow: 15
+              red: 0
+
+          - type: gauge
+            entity: sensor.soil_moisture_thyme
+            name: Thyme
+            min: 0
+            max: 100
+            unit: "%"
+            severity:
+              green: 30
+              yellow: 15
+              red: 0
+
+      # ── PUMP CONTROL & TANK STATUS ─────────────────────────────────────────
+      - type: horizontal-stack
+        cards:
+          - type: button
+            entity: switch.herb_garden_irrigation_irrigation_pump
+            name: Irrigation Pump
+            icon: mdi:water-pump
+            tap_action:
+              action: toggle
+            show_state: true
+
+          - type: entity
+            entity: binary_sensor.herb_garden_irrigation_tank_water_level
+            name: Tank Level
+            icon: mdi:water
+            state_color: true
+
+      # ── WATERING HISTORY ───────────────────────────────────────────────────
+      - type: history-graph
+        title: Pump Activity (7 days)
+        hours_to_show: 168
+        entities:
+          - entity: switch.herb_garden_irrigation_irrigation_pump
+            name: Pump
+
+      # ── WEATHER FORECAST ───────────────────────────────────────────────────
+      - type: weather-forecast
+        entity: weather.openweathermap  # Update to your weather entity
+        name: Local Forecast
+        show_forecast: true
+        forecast_type: daily
